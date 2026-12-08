@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Primeiro Filho(a)</title>
+<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Visual inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, tender: calm guidance for new parents
+   IDEA the Caderneta de Saúde da Criança, a booklet with an age ruler and a vaccine table
+   PICTURE a 0–24 month ruler with vaccine stops and the baby's marker, beside "próximas vacinas"
+   COLOUR white ground, pastel caderneta blue or pink band, soft peach fields, muted coral accent
+   TYPE Nunito 800/900 display + Nunito Sans text
+   LAYOUT pastel band: title + date + ruler full width; then hanging-age vaccine list; tip sections in two columns, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111722);--ink:light-dark(#22303f,#e9eef5);--soft:light-dark(#5d6b7b,#a8b4c3);--hero:light-dark(#dfecfa,#1b2a3f);--heroink:light-dark(#1f3f66,#e3edfa);--blue:light-dark(#7aa6d8,#5f8cc4);--m:#5a8bc8;--ml:#3f73b3;--m2:#e7f0fa;--mt:light-dark(#3f73b3,#a3c6ef);--peach:light-dark(#fff2ea,#2a221e);--line:light-dark(#e1e8f0,#27344a);--coral:light-dark(#c9603f,#ff9e85);--card:light-dark(#f6f9fd,#161f2e);--ok:light-dark(#2f8a5c,#6fd6a2)}
+body[data-sexo=menina]{--hero:light-dark(#fce6ee,#3a1f2c);--heroink:light-dark(#7a2d50,#fbe3ec);--blue:light-dark(#e597b9,#c56f97);--m:#d57aa3;--ml:#ad4a78;--m2:#fcebf2;--mt:light-dark(#b24f7e,#f4aecb);--line:light-dark(#f2e2e9,#3a2a35);--card:light-dark(#fff8fa,#1f1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:800;margin:0 0 6px}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{background:var(--hero);color:var(--heroink);transition:background .4s}
+.hero p{color:var(--heroink);opacity:.85;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.sexo{display:flex;gap:6px;margin-bottom:12px}
+.sexo button{background:transparent;color:var(--heroink);border:2px solid color-mix(in srgb,var(--heroink) 30%,transparent);border-radius:999px}
+.sexo button[aria-pressed=true]{background:var(--bg);color:var(--mt);border-color:var(--bg)}
+.date{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.date input{font:600 16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--heroink) 20%,transparent);background:#ffffff;color:#22303f;min-height:46px}
+.date input:focus-visible,button:focus-visible,a:focus-visible,label.vx:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.age{font:800 20px Nunito,sans-serif;min-height:28px}
+.pic{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.ruler{background:#ffffff;color:#22303f;border-radius:18px;padding:26px 22px 18px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.ruler h3{color:var(--ml)}
+.track{position:relative;height:124px;margin:8px 14px 0}
+.bar{position:absolute;left:0;right:0;top:66px;height:14px;border-radius:7px;background:var(--m2);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ffd9c8,#ec8f74);border-radius:7px;transition:width .8s ease}
+.stop{position:absolute;top:60px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--m);border:4px solid #ffffff;box-shadow:0 0 0 2px var(--m)}
+.stop.done{background:#5cb88a;box-shadow:0 0 0 2px #5cb88a}
+.lab{position:absolute;transform:translateX(-50%);font:800 14px Nunito,sans-serif;white-space:nowrap;color:var(--ml)}
+.lab.up{top:30px}.lab.dn{top:94px}
+.lab small{display:block;font:600 13px "Nunito Sans",sans-serif;color:#516071;text-align:center}
+.baby{position:absolute;top:0;margin-left:-22px;width:44px;display:none;transition:left .8s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#516071;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.next{background:var(--peach);color:var(--ink);border-radius:18px;padding:22px}
+.hero .next p{color:var(--ink)}
+.next ul{list-style:none;padding:0;margin:8px 0 0}
+.next li{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--coral) 25%,transparent)}
+.next b{color:var(--coral)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);scrollbar-width:thin}
+.nav{box-shadow:0 6px 16px -14px rgba(0,0,0,.4)}
+.scroll{scroll-snap-type:x proximity}
+.scroll a{flex:none;scroll-snap-align:start;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;font-size:15px;border:1px solid var(--line);background:var(--bg);transition:background .2s,color .2s,transform .2s}
+.scroll a:hover{background:var(--m2);color:#22303f;transform:translateY(-1px)}
+.scroll a[aria-current=page]{background:var(--hero);border-color:var(--blue);color:var(--heroink);box-shadow:inset 0 0 0 1px var(--blue)}
+.scroll a.tudo{margin-left:auto;border-style:dashed}
+main>section.off{display:none}
+main>section.show{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.pager button{border-radius:999px;background:var(--bg);color:inherit;border-color:var(--line)}
+.pager button:hover{background:var(--m2);color:#22303f}
+.pager .nx{margin-left:auto}
+body.all .pager{display:none}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.row.now .when{color:var(--coral)}
+.when{font:900 clamp(24px,3vw,34px)/1 Nunito,sans-serif;color:var(--mt)}
+.when small{display:block;font:600 14px "Nunito Sans",sans-serif;color:var(--soft);margin-top:6px}
+.vxs{display:flex;flex-wrap:wrap;gap:8px}
+label.vx{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;flex:1 1 250px;max-width:420px}
+label.vx input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+label.vx span{font-size:15px;line-height:1.4}
+label.vx span b{display:block;font-size:16px}
+label.vx:has(input:checked){border-color:var(--ok)}
+label.vx:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px;color:var(--soft);font-size:15px}
+button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+.extra{background:var(--peach);border-radius:16px;padding:18px 20px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tip{border-top:3px solid var(--blue);padding-top:12px}
+.tip ul{margin:0;padding-left:20px}.tip li{margin-bottom:6px}
+section.alt{background:var(--card)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Nunito,sans-serif;font-weight:800}
+td:first-child{font:800 17px Nunito,sans-serif;color:var(--coral);white-space:nowrap}
+.alert{background:light-dark(#fdeae4,#33201b);color:light-dark(#5a2216,#ffe3da)}
+.alert h2{color:light-dark(#b2462a,#ffab94)}
+.alert ul{columns:2;column-gap:40px;padding-left:20px;margin:0}
+.alert li{break-inside:avoid;margin-bottom:8px}
+.phones{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.phones div{background:light-dark(#ffffff,#4a2c24);border-radius:12px;padding:10px 16px}
+.phones b{font:900 26px Nunito,sans-serif;display:block;white-space:nowrap}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.pic{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:8px}.alert ul{columns:1}
+.track{height:auto;margin:6px 0 0}.bar,.stop,.lab,.baby{display:none!important}
+.mob{display:grid!important}}
+.mob{display:none;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:6px;margin-top:6px}
+.mob div{border-radius:10px;padding:6px 8px;background:var(--m2);font:800 15px Nunito,sans-serif;color:var(--ml);text-align:center}
+.mob div.done{background:#e3f5ea;color:#2f8a5c}.mob div.cur{background:#ec8f74;color:#fff}
+@media(prefers-reduced-motion:reduce){.fill,.baby,.hero{transition:none}main>section.show{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1 id="titulo">Meu primeiro filho</h1>
+    <p>Guia do nascimento aos 2 anos: vacinas, cuidados do dia a dia e quando procurar ajuda. Leve a Caderneta da Criança em toda consulta e vacina.</p>
+   </div>
+   <div class="date">
+    <div class="sexo" role="group" aria-label="Sexo do bebê"><button type="button" id="sx-menino" data-s="menino" aria-pressed="true">Menino</button><button type="button" id="sx-menina" data-s="menina" aria-pressed="false">Menina</button></div>
+    <label for="nasc">Data de nascimento do bebê</label>
+    <input type="date" id="nasc">
+    <div class="age" id="age" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="pic">
+   <div class="ruler">
+    <h3>Régua de vacinas, 0 a 24 meses</h3>
+    <div class="track" id="track">
+     <div class="bar"><div class="fill" id="fill"></div></div>
+     <svg class="baby" id="baby" viewBox="0 0 44 52" aria-hidden="true"><circle cx="22" cy="20" r="17" fill="#ffd9c2"/><path d="M8 16a15 15 0 0 1 28 0c-6-5-9-2-14-6-5 4-8 1-14 6z" fill="#ec8f74"/><circle cx="16" cy="21" r="2.2" fill="#14202e"/><circle cx="28" cy="21" r="2.2" fill="#14202e"/><path d="M17 28q5 4 10 0" stroke="#14202e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 37l-6 13h12z" fill="#ec8f74"/></svg>
+    </div>
+    <div class="mob" id="mob"></div>
+    <div class="legend"><span style="--c:var(--m)">Idade com vacina</span><span style="--c:#5cb88a">Doses marcadas como tomadas</span><span style="--c:#ec8f74">Idade do bebê</span></div>
+   </div>
+   <aside class="next" aria-live="polite">
+    <h3 id="nextT">Próximas vacinas</h3>
+    <div id="nextB"><p>Informe a data de nascimento para ver as próximas doses e a idade de cada uma.</p></div>
+   </aside>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Seções"><div class="scroll">
+ <a href="#vacinas">Vacinas</a><a href="#primeiros-dias">Primeiros dias</a><a href="#amamentacao">Amamentação</a><a href="#sono">Sono seguro</a><a href="#higiene">Banho e higiene</a><a href="#choro">Choro e cólica</a><a href="#alimentacao">Alimentação</a><a href="#desenvolvimento">Desenvolvimento</a><a href="#seguranca">Segurança</a><a href="#alerta">Sinais de alerta</a><a href="#pais">Cuidar de vocês</a><a href="#tudo" class="tudo">Ver tudo</a>
+</div></nav>
+
+<main>
+<section class="band" id="vacinas"><div class="wrap">
+ <h2>Calendário de vacinas do SUS, 0 a 2 anos</h2>
+ <p class="note">Todas são gratuitas nos postos de saúde (UBS). Marque as doses tomadas: fica salvo só neste navegador. Atrasou alguma? Não recomece o esquema, apenas leve a caderneta ao posto para atualizar.</p>
+ <ol class="sched" id="sched"></ol>
+ <div class="tools"><button type="button" id="limpar">Desmarcar tudo</button><span id="cont"></span></div>
+ <div class="extra">
+  <h3>Depois dos 2 anos e na rede particular</h3>
+  <p>Aos 4 anos vêm o 2º reforço da DTP, o reforço da febre amarela e a 2ª dose da varicela. A Sociedade Brasileira de Pediatria recomenda também vacinas disponíveis em clínicas privadas, como meningocócica B, pneumocócicas de maior cobertura (15 ou 20-valente) e 2ª dose de hepatite A. Converse com o pediatra.</p>
+  <p class="note">Calendário do Programa Nacional de Imunizações vigente em 2026. Ele muda com frequência (por exemplo, esquemas de COVID-19 e meningocócica ACWY): confirme sempre na UBS e na caderneta.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="primeiros-dias"><div class="wrap">
+ <h2>Primeiros dias: os testes e o umbigo</h2>
+ <div class="grid">
+  <div class="tip"><h3>Triagem neonatal</h3><ul>
+   <li><b>Teste do pezinho:</b> entre o 3º e o 5º dia de vida, na maternidade ou UBS.</li>
+   <li><b>Teste da orelhinha:</b> até 1 mês, de preferência antes da alta.</li>
+   <li><b>Teste do olhinho</b> (reflexo vermelho), <b>do coraçãozinho</b> (oximetria) e <b>da linguinha</b> (frênulo): na maternidade.</li>
+   <li>Guarde os resultados junto com a caderneta.</li></ul></div>
+  <div class="tip"><h3>Coto umbilical e consultas</h3><ul>
+   <li>Limpe a base com álcool 70% em cada troca de fralda e deixe secar ao ar; cai entre 7 e 15 dias.</li>
+   <li>Não cubra com faixas, moedas ou pomadas caseiras; dobre a fralda abaixo do umbigo.</li>
+   <li>1ª consulta com pediatra ou UBS na 1ª semana; depois todo mês até 6 meses, e a cada 2 a 3 meses até os 2 anos.</li>
+   <li>Pele amarelada (icterícia) nos primeiros dias é comum, mas precisa ser avaliada se aumentar ou passar de 2 semanas.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="amamentacao"><div class="wrap">
+ <h2>Amamentação: só leite materno até os 6 meses</h2>
+ <div class="grid">
+  <div class="tip"><h3>Como fazer</h3><ul>
+   <li>Livre demanda: em geral 8 a 12 mamadas por dia no início.</li>
+   <li>Pega correta: boca bem aberta, lábio de baixo virado para fora, mais aréola visível acima que abaixo, queixo encostado na mama.</li>
+   <li>Dor forte ou fissura costuma ser pega errada: procure o banco de leite ou a UBS cedo.</li>
+   <li>Não precisa de água, chá nem suco antes dos 6 meses, nem no calor.</li></ul></div>
+  <div class="tip"><h3>Está mamando o suficiente?</h3><ul>
+   <li>Após a 1ª semana: 6 ou mais fraldas bem molhadas por dia e xixi claro.</li>
+   <li>Recupera o peso do nascimento até cerca de 10 a 14 dias.</li>
+   <li>Mantenha o leite materno até 2 anos ou mais, junto com a comida.</li>
+   <li>Se usar fórmula, siga a diluição da lata à risca e só com indicação do pediatra; ferva e esterilize mamadeiras.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="sono"><div class="wrap">
+ <h2>Sono seguro: de barriga para cima, berço vazio</h2>
+ <div class="grid3">
+  <div class="tip"><h3>Posição</h3><ul><li>Sempre de barriga para cima, em todos os sonos, até 1 ano.</li><li>Colchão firme, lençol bem preso.</li><li>Nada de travesseiro, protetor de berço, bichos ou cobertores soltos.</li></ul></div>
+  <div class="tip"><h3>Ambiente</h3><ul><li>Berço no quarto dos pais, nos primeiros 6 meses.</li><li>Evite dormir com o bebê no sofá ou na poltrona.</li><li>Casa livre de cigarro; não agasalhe demais.</li></ul></div>
+  <div class="tip"><h3>Rotina</h3><ul><li>Recém-nascidos dormem 14 a 17 horas por dia, em blocos curtos.</li><li>Banho, luz baixa e calma à noite ajudam.</li><li>Brincar de bruços só acordado e com supervisão.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="higiene"><div class="wrap">
+ <h2>Banho, fralda e higiene</h2>
+ <div class="grid">
+  <div class="tip"><h3>Banho</h3><ul>
+   <li>Água em torno de 36 a 37 °C; teste com o cotovelo.</li>
+   <li>Prepare tudo antes e nunca deixe o bebê sozinho, nem por um segundo.</li>
+   <li>Sabonete neutro, pouco; banho de 5 a 10 minutos basta.</li>
+   <li>Não use cotonete dentro do ouvido; limpe só a parte externa.</li></ul></div>
+  <div class="tip"><h3>Fralda, unhas e dentes</h3><ul>
+   <li>Troque com frequência e limpe com água e algodão; pomada de barreira previne assaduras.</li>
+   <li>Meninas: limpe sempre da frente para trás.</li>
+   <li>Unhas com tesoura de ponta redonda ou lixa, de preferência dormindo.</li>
+   <li>Primeiro dente: escove 2 vezes ao dia com creme dental com flúor (1.000 ppm), quantidade de um grão de arroz.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="choro"><div class="wrap">
+ <h2>Choro e cólica</h2>
+ <div class="grid">
+  <div class="tip"><h3>Antes de tudo, verifique</h3><ul>
+   <li>Fome, fralda, frio ou calor, sono, roupa apertando, necessidade de colo.</li>
+   <li>A cólica costuma começar por volta de 2 a 3 semanas e melhorar entre 3 e 4 meses.</li>
+   <li>Ajuda: colo, embalar, ruído contínuo, massagem na barriga, ajudar a arrotar após mamar.</li>
+   <li>Não dê remédios, chás ou simpatias sem orientação do pediatra.</li></ul></div>
+  <div class="tip"><h3>Se você chegar ao limite</h3><ul>
+   <li>Coloque o bebê no berço, em segurança, saia do quarto e respire alguns minutos.</li>
+   <li><b>Nunca sacuda o bebê.</b> Sacudir pode causar lesão cerebral grave e permanente.</li>
+   <li>Peça ajuda a alguém de confiança para revezar.</li>
+   <li>Choro diferente, muito agudo ou que não acalma por nada: procure atendimento.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="alimentacao"><div class="wrap">
+ <h2>Alimentação a partir dos 6 meses</h2>
+ <div class="grid">
+  <div class="tip"><h3>Como começar</h3><ul>
+   <li>Comida de verdade, amassada com garfo (não liquidificada), evoluindo até pedaços.</li>
+   <li>Ofereça frutas e 2 refeições de sal com cereal ou tubérculo, feijão, legume, verdura e carne ou ovo.</li>
+   <li>Ofereça água filtrada ou fervida entre as refeições.</li>
+   <li>Aos 12 meses, o bebê já pode comer a comida da família, com pouco sal.</li></ul></div>
+  <div class="tip"><h3>O que evitar</h3><ul>
+   <li><b>Açúcar e ultraprocessados</b> até os 2 anos: biscoito recheado, refrigerante, salgadinho, suco de caixinha.</li>
+   <li><b>Mel</b> antes de 1 ano (risco de botulismo).</li>
+   <li>Leite de vaca puro como bebida antes de 1 ano.</li>
+   <li>Alimentos duros e redondos inteiros (uva, pipoca, amendoim): risco de engasgo.</li></ul></div>
+ </div>
+ <p class="note" style="margin-top:16px">Suplementos de vitamina D e ferro costumam ser indicados no 1º e 2º ano: a dose e a duração são definidas pelo pediatra.</p>
+</div></section>
+
+<section class="band alt" id="desenvolvimento"><div class="wrap">
+ <h2>Marcos do desenvolvimento</h2>
+ <p class="note">Cada criança tem seu ritmo; a idade abaixo é quando a maioria já faz. Se o bebê perder habilidades que já tinha, ou não fizer vários itens da faixa, fale com o pediatra.</p>
+ <div class="table"><table>
+  <thead><tr><th>Idade</th><th>Movimento</th><th>Comunicação e convívio</th></tr></thead>
+  <tbody id="marcos"></tbody>
+ </table></div>
+ <p class="note" style="margin-top:12px">Telas: evite até os 2 anos (exceto chamadas de vídeo com a família). Converse, cante e leia todos os dias.</p>
+</div></section>
+
+<section class="band" id="seguranca"><div class="wrap">
+ <h2>Segurança em casa e no carro</h2>
+ <div class="grid3">
+  <div class="tip"><h3>No carro</h3><ul><li>Bebê-conforto no banco de trás, virado para trás, desde a saída da maternidade.</li><li>Mantenha virado para trás o maior tempo que o equipamento permitir.</li><li>Nunca no colo, nem em trajetos curtos.</li></ul></div>
+  <div class="tip"><h3>Quedas e engasgos</h3><ul><li>Nunca deixe o bebê sozinho no trocador, cama ou sofá.</li><li>Telas nas janelas, grade na escada.</li><li>Objetos menores que um rolo de papel higiênico ficam longe: moedas, pilhas, ímãs.</li><li>Faça um curso de primeiros socorros pediátricos.</li></ul></div>
+  <div class="tip"><h3>Água, fogo e veneno</h3><ul><li>Afogamento é silencioso: baldes e bacias vazios, vaso fechado, piscina cercada.</li><li>Cabos das panelas para dentro; nada de líquido quente com o bebê no colo.</li><li>Remédios e produtos de limpeza trancados e no alto.</li><li>Protetores nas tomadas.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band alert" id="alerta"><div class="wrap">
+ <h2>Sinais de alerta: procure atendimento</h2>
+ <ul>
+  <li><b>Febre em bebê com menos de 3 meses</b> (37,8 °C ou mais na axila): vá ao pronto-atendimento.</li>
+  <li>Respiração rápida, gemente, ou com a barriga e as costelas afundando.</li>
+  <li>Lábios ou pele roxos ou muito pálidos.</li>
+  <li>Muito mole, difícil de acordar ou irritado sem consolo.</li>
+  <li>Recusa várias mamadas seguidas ou faz pouco xixi.</li>
+  <li>Vômitos em jato ou repetidos, diarreia com sangue.</li>
+  <li>Moleira estufada ou muito afundada.</li>
+  <li>Convulsão, olhar parado ou tremores que não param ao segurar.</li>
+  <li>Manchas roxas ou vermelhas que não somem ao apertar a pele.</li>
+  <li>Umbigo com vermelhidão ao redor, pus ou mau cheiro.</li>
+  <li>Pele amarela que aumenta, chega às pernas ou passa de 2 semanas.</li>
+  <li>Queda de altura, engasgo com falta de ar ou ingestão de produto tóxico.</li>
+ </ul>
+ <div class="phones">
+  <div>SAMU<b>192</b></div><div>Bombeiros<b>193</b></div><div>Disque-Intoxicação<b>0800 722 6001</b></div>
+ </div>
+</div></section>
+
+<section class="band" id="pais"><div class="wrap">
+ <h2>Cuidar de vocês também é cuidar do bebê</h2>
+ <div class="grid">
+  <div class="tip"><h3>Pós-parto</h3><ul>
+   <li>Tristeza e choro nos primeiros 15 dias (baby blues) são comuns.</li>
+   <li>Se durar mais de 2 semanas, piorar, ou vierem pensamentos de fazer mal a si ou ao bebê, procure ajuda logo: pode ser depressão pós-parto, que tem tratamento. Pais também podem ter.</li>
+   <li>CVV, apoio emocional 24 horas: <b>188</b>.</li></ul></div>
+  <div class="tip"><h3>Dividir a carga</h3><ul>
+   <li>Durma quando o bebê dormir sempre que der; revezem as madrugadas.</li>
+   <li>Aceitem ajuda com comida, roupa e casa; visitas vacinadas, sem sintomas e com mãos lavadas.</li>
+   <li>Ninguém nasce sabendo: perguntem tudo nas consultas e anotem dúvidas na caderneta.</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>Material educativo baseado em orientações do Ministério da Saúde e da Sociedade Brasileira de Pediatria. Não substitui a consulta com o pediatra.</p>
+</div></footer>
+
+<script>
+{
+const V=[
+ {m:0,t:"Ao nascer",s:"De preferência nas primeiras 12 a 24 horas",v:[["BCG","Dose única. Protege contra formas graves de tuberculose."],["Hepatite B","Dose ao nascer."]]},
+ {m:2,t:"2 meses",v:[["Pentavalente, 1ª dose","Difteria, tétano, coqueluche, Hib e hepatite B."],["VIP, 1ª dose","Poliomielite inativada (injetável)."],["Pneumocócica 10-valente, 1ª dose","Pneumonia, otite e meningite."],["Rotavírus, 1ª dose","Oral. Diarreia grave."]]},
+ {m:3,t:"3 meses",v:[["Meningocócica C, 1ª dose","Meningite e infecção generalizada."]]},
+ {m:4,t:"4 meses",v:[["Pentavalente, 2ª dose",""],["VIP, 2ª dose",""],["Pneumocócica 10-valente, 2ª dose",""],["Rotavírus, 2ª dose","Tem idade máxima para ser dada: não atrase."]]},
+ {m:5,t:"5 meses",v:[["Meningocócica C, 2ª dose",""]]},
+ {m:6,t:"6 meses",v:[["Pentavalente, 3ª dose",""],["VIP, 3ª dose",""],["Influenza (gripe)","2 doses com 30 dias no primeiro ano, depois 1 dose por ano até os 6 anos."],["COVID-19, 1ª dose","Esquema de 2 ou 3 doses, conforme a vacina do posto."]]},
+ {m:7,t:"7 meses",v:[["COVID-19, 2ª dose",""],["Influenza, 2ª dose","30 dias após a 1ª, se for o primeiro ano."]]},
+ {m:9,t:"9 meses",v:[["Febre amarela","Dose inicial; reforço aos 4 anos."],["COVID-19, 3ª dose","Só se a vacina usada pedir 3 doses."]]},
+ {m:12,t:"12 meses",v:[["Tríplice viral, 1ª dose","Sarampo, caxumba e rubéola."],["Pneumocócica 10-valente, reforço",""],["Meningocócica ACWY, reforço","Substituiu o reforço da meningocócica C."]]},
+ {m:15,t:"15 meses",v:[["DTP, 1º reforço","Difteria, tétano e coqueluche."],["VIP, reforço","Substituiu a gotinha (VOP)."],["Hepatite A","Dose única no SUS."],["Tetra viral","Sarampo, caxumba, rubéola e varicela (ou tríplice viral + varicela)."]]}
+];
+const M=[
+ ["2 meses","Sustenta a cabeça por instantes de bruços; acompanha objetos com o olhar","Sorri para as pessoas; acalma com a voz dos pais"],
+ ["4 meses","Cabeça firme; leva as mãos à boca; empurra o corpo de bruços","Ri, faz sons (\"aaa\", \"ooo\"); procura o som com os olhos"],
+ ["6 meses","Rola; senta com apoio; pega objetos e passa de uma mão à outra","Balbucia; reconhece pessoas conhecidas"],
+ ["9 meses","Senta sem apoio; arrasta-se ou engatinha","Estranha desconhecidos; \"dadá\", \"mamã\"; olha quando chamado"],
+ ["12 meses","Fica em pé com apoio, pode dar os primeiros passos; pinça com polegar e indicador","Dá tchau; 1 ou 2 palavras com sentido; imita gestos"],
+ ["18 meses","Anda sozinho; sobe degraus com ajuda; tenta comer de colher","Aponta para mostrar; várias palavras; brinca de faz de conta simples"],
+ ["24 meses","Corre; chuta bola; sobe e desce escada com apoio","Frases de 2 palavras; segue ordens simples; imita adultos"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=st.get("guia1f.done",{});
+const id=(g,i)=>"v"+V[g].m+"-"+i;
+
+document.getElementById("marcos").innerHTML=M.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+document.getElementById("sched").innerHTML=V.map((g,gi)=>`<li class="row" id="r${g.m}"><div class="when">${g.t}${g.s?`<small>${g.s}</small>`:""}</div><div class="vxs">${g.v.map((v,i)=>`<label class="vx"><input type="checkbox" id="${id(gi,i)}" data-k="${id(gi,i)}"><span><b>${esc(v[0])}</b>${esc(v[1])}</span></label>`).join("")}</div></li>`).join("");
+
+const track=document.getElementById("track"),mob=document.getElementById("mob");
+V.forEach((g,i)=>{
+ const x=g.m/24*100;
+ track.insertAdjacentHTML("beforeend",`<div class="stop" data-g="${i}" style="left:${x}%"></div><div class="lab ${i%2?"dn":"up"}" style="left:${x}%">${g.m===0?"Nasc.":g.m+"m"}</div>`);
+});
+track.insertAdjacentHTML("beforeend",`<div class="lab dn" style="left:100%">24m</div>`);
+mob.innerHTML=V.map((g,i)=>`<div data-g="${i}">${g.t}</div>`).join("");
+
+const nasc=document.getElementById("nasc");
+const parse=s=>{if(!s)return null;const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,d.getDate());
+const fmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+function months(b,t){let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();if(t.getDate()<b.getDate())m--;const s=addM(b,m);const d=Math.round((t-s)/864e5);return{m,d,f:m+d/30.4}}
+
+function render(){
+ const groupDone=V.map((g,gi)=>g.v.every((_,i)=>done[id(gi,i)]));
+ document.querySelectorAll("[data-g]").forEach(el=>el.classList.toggle("done",groupDone[+el.dataset.g]));
+ const n=Object.values(done).filter(Boolean).length,tot=V.reduce((a,g)=>a+g.v.length,0);
+ document.getElementById("cont").textContent=`${n} de ${tot} doses marcadas`;
+ const b=parse(nasc.value),age=document.getElementById("age"),baby=document.getElementById("baby"),fill=document.getElementById("fill"),nb=document.getElementById("nextB"),nt=document.getElementById("nextT");
+ document.querySelectorAll(".row").forEach(r=>r.classList.remove("now"));
+ mob.querySelectorAll("div").forEach(d=>d.classList.remove("cur"));
+ if(!b){age.textContent="";baby.style.display="none";fill.style.width="0";nt.textContent="Próximas vacinas";nb.innerHTML="<p>Informe a data de nascimento para ver as próximas doses e a idade de cada uma.</p>";return}
+ const t=new Date();t.setHours(0,0,0,0);
+ if(b>t){age.textContent="Data no futuro: confira a data.";return}
+ const a=months(b,t),p=Math.min(a.f,24)/24*100;
+ age.textContent=a.m>=24?`${Math.floor(a.m/12)} anos e ${a.m%12} ${a.m%12===1?"mês":"meses"}`:a.m<1?`${a.d} ${a.d===1?"dia":"dias"} de vida`:`${a.m} ${a.m===1?"mês":"meses"} e ${a.d} ${a.d===1?"dia":"dias"}`;
+ baby.style.display="block";baby.style.left=p+"%";fill.style.width=p+"%";
+ const pend=[];V.forEach((g,gi)=>g.v.forEach((v,i)=>{if(!done[id(gi,i)])pend.push({g,gi,v,due:addM(b,g.m)})}));
+ const late=pend.filter(x=>x.due<t&&x.g.m<=a.m),fut=pend.filter(x=>x.due>=t||x.g.m>a.m);
+ const curG=V.findIndex(g=>g.m>=a.f-0.5);
+ if(curG>=0){document.getElementById("r"+V[curG].m).classList.add("now");mob.querySelector(`[data-g="${curG}"]`).classList.add("cur")}
+ let h="";
+ if(late.length)h+=`<p><b>${late.length} ${late.length===1?"dose não marcada":"doses não marcadas"}</b> para a idade. Se já tomou, marque na lista; se não, procure a UBS com a caderneta.</p>`;
+ if(fut.length){const g=fut[0].g,items=fut.filter(x=>x.g===g);h+=`<p>Próxima visita: <b>${esc(g.t)}</b>, a partir de <b>${fmt(fut[0].due)}</b>.</p><ul>${items.map(x=>`<li>${esc(x.v[0])}</li>`).join("")}</ul>`}
+ else if(!late.length)h+="<p><b>Tudo em dia até os 15 meses.</b> Próximos reforços aos 4 anos e gripe todo ano.</p>";
+ nt.textContent=late.length&&!fut.length?"Doses em aberto":"Próximas vacinas";nb.innerHTML=h;
+}
+document.getElementById("sched").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;if(!e.target.checked)delete done[k];st.set("guia1f.done",done);render()});
+document.getElementById("limpar").addEventListener("click",()=>{done={};st.set("guia1f.done",done);document.querySelectorAll("#sched input").forEach(i=>i.checked=false);render()});
+nasc.addEventListener("change",()=>{st.set("guia1f.nasc",nasc.value);render()});
+const setSexo=v=>{document.body.dataset.sexo=v;document.getElementById("titulo").textContent=v==="menina"?"Minha primeira filha":"Meu primeiro filho";document.querySelectorAll(".sexo button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));st.set("guia1f.sexo",v)};
+document.querySelectorAll(".sexo button").forEach(b=>b.addEventListener("click",()=>setSexo(b.dataset.s)));
+setSexo(st.get("guia1f.sexo","menino"));
+const secs=[...document.querySelectorAll("main>section")],links=[...document.querySelectorAll(".scroll a")],nav=document.querySelector(".nav");
+secs.forEach((sec,i)=>{const p=secs[i-1],n=secs[i+1],nm=x=>links.find(a=>a.hash==="#"+x.id).textContent;sec.querySelector(".wrap").insertAdjacentHTML("beforeend",`<div class="pager">${p?`<button type="button" data-go="${p.id}">← ${nm(p)}</button>`:""}${n?`<button type="button" class="nx" data-go="${n.id}">${nm(n)} →</button>`:""}</div>`)});
+function show(id,scroll){const all=id==="tudo";if(!all&&!secs.some(x=>x.id===id))id="vacinas";document.body.classList.toggle("all",all);
+ secs.forEach(x=>{const on=all||x.id===id;x.classList.toggle("off",!on);x.classList.toggle("show",on&&!all)});
+ links.forEach(a=>{const cur=a.hash==="#"+id;a.toggleAttribute("aria-current",false);if(cur){a.setAttribute("aria-current","page");const sc=a.parentElement;if(a.offsetLeft<sc.scrollLeft||a.offsetLeft+a.offsetWidth>sc.scrollLeft+sc.clientWidth)sc.scrollTo({left:a.offsetLeft-16})}});
+ if(scroll){const y=nav.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y)window.scrollTo({top:y})}}
+const go=id=>{show(id,true);if(location.hash!=="#"+id)location.hash=id};
+links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.hash.slice(1))}));
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||document.body.classList.contains("all"))return;const i=secs.findIndex(x=>!x.classList.contains("off"));if(e.key==="ArrowRight"&&secs[i+1])go(secs[i+1].id);if(e.key==="ArrowLeft"&&secs[i-1])go(secs[i-1].id)});
+show(location.hash.slice(1)||"vacinas",false);
+nasc.max=ymd(new Date());
+nasc.value=st.get("guia1f.nasc","");
+document.querySelectorAll("#sched input").forEach(i=>i.checked=!!done[i.dataset.k]);
+render();
+}
+</script>
+</body>
+</html>
