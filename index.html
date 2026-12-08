@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Primeiro Filho(a)</title>
-<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
+<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Pode ser instalado como app no celular. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#dfecfa">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meu 1º Filho">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +52,11 @@ p{margin:0 0 10px}
 .sexo{display:flex;gap:6px;margin-bottom:12px}
 .sexo button{background:transparent;color:var(--heroink);border:2px solid color-mix(in srgb,var(--heroink) 30%,transparent);border-radius:999px}
 .sexo button[aria-pressed=true]{background:var(--bg);color:var(--mt);border-color:var(--bg)}
+ .inst{display:none;align-items:center;gap:8px;margin-top:10px;background:var(--bg);color:var(--mt);border:0;border-radius:999px;font-weight:800;box-shadow:0 4px 14px -8px rgba(0,0,0,.35)}
+.inst.on{display:inline-flex}
+.inst img{width:26px;height:26px;border-radius:7px}
+.ios{margin-top:10px;background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:15px;max-width:300px}
+.ios[hidden]{display:none}
 .date{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .date input{font:600 16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--heroink) 20%,transparent);background:#ffffff;color:#22303f;min-height:46px}
 .date input:focus-visible,button:focus-visible,a:focus-visible,label.vx:focus-within{outline:3px solid var(--coral);outline-offset:2px}
@@ -161,6 +175,8 @@ footer{font-size:14px;color:var(--soft)}
     <label for="nasc">Data de nascimento do bebê</label>
     <input type="date" id="nasc">
     <div class="age" id="age" aria-live="polite"></div>
+    <button type="button" class="inst" id="inst"><img src="icons/icon-192.png" alt="">Instalar app</button>
+    <div class="ios" id="ios" hidden>No iPhone: toque em <b>Compartilhar</b> (quadrado com seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</div>
    </div>
   </div>
   <div class="pic">
@@ -451,6 +467,14 @@ pais:'<path d="M18 38C8 31 5 26 5 21a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 5-3 10-13 1
 const svg=(k,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${I[k].replaceAll('"C"','"var(--m)"')}</svg>`;
 secs.forEach(x=>{const h=x.querySelector("h2");if(I[x.id])h.insertAdjacentHTML("afterbegin",`<span class="ico">${svg(x.id)}</span>`)});
 links.forEach(a=>{const k=a.hash.slice(1);if(I[k])a.insertAdjacentHTML("afterbegin",svg(k).replace("<svg",'<svg class="mi"'))});
+const inst=document.getElementById("inst"),ios=document.getElementById("ios");let dp=null;
+const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!standalone)inst.classList.add("on")});
+window.addEventListener("appinstalled",()=>{inst.classList.remove("on");dp=null});
+if(isIOS&&!standalone&&location.protocol==="https:")inst.classList.add("on");
+inst.addEventListener("click",async()=>{if(dp){try{dp.prompt();await dp.userChoice}catch(e){}dp=null;inst.classList.remove("on")}else{ios.hidden=!ios.hidden}});
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 nasc.max=ymd(new Date());
 nasc.value=st.get("guia1f.nasc","");
 document.querySelectorAll("#sched input").forEach(i=>i.checked=!!done[i.dataset.k]);
