@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet.
-const CACHE = "meu-primeiro-filho-v2";
-const ARQUIVOS = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+const CACHE = "meu-primeiro-filho-v3";
+const ARQUIVOS = ["./", "index.html", "manifest.webmanifest", "firebase-config.js", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
