@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Primeiro Filho(a)</title>
-<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Pode ser instalado como app no celular. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
+<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Tem campo para o nome do bebê, botão de salvar e cópia de segurança. Pode ser instalado como app no celular. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#dfecfa">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -48,7 +48,7 @@ p{margin:0 0 10px}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .wave{display:block;width:100%;height:30px;background:var(--bg)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr) auto}.top>div:first-child{grid-column:1/-1}}
-@media(max-width:480px){.art{width:120px}.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr) auto;align-items:start}.top>div:first-child{grid-column:1}.art{width:92px}.date{grid-column:1/-1;width:100%}.save #salvar{flex:1}}
 .sexo{display:flex;gap:6px;margin-bottom:12px}
 .sexo button{background:transparent;color:var(--heroink);border:2px solid color-mix(in srgb,var(--heroink) 30%,transparent);border-radius:999px}
 .sexo button[aria-pressed=true]{background:var(--bg);color:var(--mt);border-color:var(--bg)}
@@ -57,9 +57,20 @@ p{margin:0 0 10px}
 .inst img{width:26px;height:26px;border-radius:7px}
 .ios{margin-top:10px;background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:15px;max-width:300px}
 .ios[hidden]{display:none}
-.date{display:flex;flex-direction:column;gap:6px;font-weight:700}
-.date input{font:600 16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--heroink) 20%,transparent);background:#ffffff;color:#22303f;min-height:46px}
-.date input:focus-visible,button:focus-visible,a:focus-visible,label.vx:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.date{display:flex;flex-direction:column;gap:6px;font-weight:700;width:min(100%,300px)}
+.sexo{margin:6px 0 4px}
+.kick{font:800 clamp(18px,2.2vw,24px)/1.1 "Baloo 2",Nunito,sans-serif;margin:0 0 2px;opacity:.75}
+.save{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#salvar{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:8px 26px;font-weight:800;color:#1c2633}
+#salvar.dirty{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
+#stat{font-size:14px;font-weight:700}
+.bk{font-size:14px;font-weight:600}
+.bk summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-weight:700}
+.bk p{margin:4px 0 8px;font-weight:400}
+.bkb{display:flex;flex-wrap:wrap;gap:8px}
+.bkb button,.bk .up{font:700 14px "Nunito Sans",sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--heroink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.date input[type=date],.date input[type=text]{font:600 16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--heroink) 20%,transparent);background:#ffffff;color:#22303f;min-height:46px}
+.date input:focus-visible,.bk .up:focus-within,button:focus-visible,a:focus-visible,label.vx:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 .age{font:800 20px Nunito,sans-serif;min-height:28px}
 .pic{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
 .ruler{background:#ffffff;color:#22303f;border-radius:18px;padding:26px 22px 18px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
@@ -148,6 +159,7 @@ footer{font-size:14px;color:var(--soft)}
  <div class="wrap">
   <div class="top">
    <div>
+    <p class="kick" id="kick" hidden></p>
     <h1 id="titulo">Meu primeiro filho</h1>
     <p>Guia do nascimento aos 2 anos: vacinas, cuidados do dia a dia e quando procurar ajuda. Leve a Caderneta da Criança em toda consulta e vacina.</p>
    </div>
@@ -171,10 +183,17 @@ footer{font-size:14px;color:var(--soft)}
     <path d="M111 166q9 9 18 0" stroke="#4a3328" stroke-width="3.5" fill="none" stroke-linecap="round"/>
    </svg>
    <div class="date">
+    <label for="nome">Nome do bebê</label>
+    <input type="text" id="nome" maxlength="40" autocomplete="off" placeholder="Ex.: Helena">
     <div class="sexo" role="group" aria-label="Sexo do bebê"><button type="button" id="sx-menino" data-s="menino" aria-pressed="true">Menino</button><button type="button" id="sx-menina" data-s="menina" aria-pressed="false">Menina</button></div>
     <label for="nasc">Data de nascimento do bebê</label>
     <input type="date" id="nasc">
     <div class="age" id="age" aria-live="polite"></div>
+    <div class="save"><button type="button" id="salvar">Salvar</button><span id="stat" aria-live="polite"></span></div>
+    <details class="bk"><summary>Cópia de segurança</summary>
+     <p>Os dados ficam só neste aparelho. Baixe uma cópia para levar a outro celular ou não perder ao limpar o navegador.</p>
+     <div class="bkb"><button type="button" id="baixar">Baixar cópia</button><label class="up" for="restaurar">Restaurar cópia</label><input type="file" id="restaurar" accept=".json,application/json" hidden></div>
+    </details>
     <button type="button" class="inst" id="inst"><img src="icons/icon-192.png" alt="">Instalar app</button>
     <div class="ios" id="ios" hidden>No iPhone: toque em <b>Compartilhar</b> (quadrado com seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</div>
    </div>
@@ -432,12 +451,36 @@ function render(){
  if(late.length)h+=`<p><b>${late.length} ${late.length===1?"dose não marcada":"doses não marcadas"}</b> para a idade. Se já tomou, marque na lista; se não, procure a UBS com a caderneta.</p>`;
  if(fut.length){const g=fut[0].g,items=fut.filter(x=>x.g===g);h+=`<p>Próxima visita: <b>${esc(g.t)}</b>, a partir de <b>${fmt(fut[0].due)}</b>.</p><ul>${items.map(x=>`<li>${esc(x.v[0])}</li>`).join("")}</ul>`}
  else if(!late.length)h+="<p><b>Tudo em dia até os 15 meses.</b> Próximos reforços aos 4 anos e gripe todo ano.</p>";
- nt.textContent=late.length&&!fut.length?"Doses em aberto":"Próximas vacinas";nb.innerHTML=h;
+ const nn=nome.value.trim();nt.textContent=(late.length&&!fut.length?"Doses em aberto":"Próximas vacinas")+(nn?` de ${nn}`:"");nb.innerHTML=h;
 }
 document.getElementById("sched").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;if(!e.target.checked)delete done[k];st.set("guia1f.done",done);render()});
 document.getElementById("limpar").addEventListener("click",()=>{done={};st.set("guia1f.done",done);document.querySelectorAll("#sched input").forEach(i=>i.checked=false);render()});
-nasc.addEventListener("change",()=>{st.set("guia1f.nasc",nasc.value);render()});
-const setSexo=v=>{document.body.dataset.sexo=v;document.getElementById("titulo").textContent=v==="menina"?"Minha primeira filha":"Meu primeiro filho";document.querySelectorAll(".sexo button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));st.set("guia1f.sexo",v)};
+const nome=document.getElementById("nome"),kick=document.getElementById("kick"),stat=document.getElementById("stat"),salvar=document.getElementById("salvar");
+let carregando=true,sujo=false;
+function titulo(){const n=nome.value.trim(),f=document.body.dataset.sexo==="menina",base=f?"Minha primeira filha":"Meu primeiro filho";
+ document.getElementById("titulo").textContent=n||base;kick.textContent=base;kick.hidden=!n;
+ document.title=n?`${n} | Meu Primeiro Filho(a)`:"Meu Primeiro Filho(a)"}
+function dirty(){if(carregando)return;sujo=true;salvar.classList.add("dirty");stat.textContent="Alterações não salvas"}
+function gravar(){st.set("guia1f.nome",nome.value.trim());st.set("guia1f.sexo",document.body.dataset.sexo);st.set("guia1f.nasc",nasc.value);sujo=false;salvar.classList.remove("dirty");
+ stat.textContent="Salvo neste aparelho às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}
+salvar.addEventListener("click",gravar);
+nome.addEventListener("input",()=>{titulo();render();dirty()});
+nome.addEventListener("keydown",e=>{if(e.key==="Enter")gravar()});
+nasc.addEventListener("change",()=>{render();dirty()});
+window.addEventListener("beforeunload",e=>{if(sujo){e.preventDefault();e.returnValue=""}});
+document.getElementById("baixar").addEventListener("click",()=>{
+ const d={app:"meu-primeiro-filho",v:1,nome:nome.value.trim(),sexo:document.body.dataset.sexo,nasc:nasc.value,doses:done,salvoEm:new Date().toLocaleString("pt-BR")};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));
+ a.download=`meu-primeiro-filho${d.nome?"-"+d.nome.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-"):""}.json`;document.body.append(a);a.click();a.remove();
+ stat.textContent="Cópia baixada"});
+document.getElementById("restaurar").addEventListener("change",async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;
+ try{const d=JSON.parse(await fl.text());if(d.app!=="meu-primeiro-filho")throw 0;
+  nome.value=typeof d.nome==="string"?d.nome.slice(0,40):"";nasc.value=/^\d{4}-\d{2}-\d{2}$/.test(d.nasc||"")?d.nasc:"";
+  done={};for(const[k,v]of Object.entries(d.doses||{}))if(/^v\d+-\d+$/.test(k)&&v===true)done[k]=true;
+  st.set("guia1f.done",done);document.querySelectorAll("#sched input").forEach(i=>i.checked=!!done[i.dataset.k]);
+  setSexo(d.sexo==="menina"?"menina":"menino");gravar();render();stat.textContent="Cópia restaurada e salva"}
+ catch(err){stat.textContent="Arquivo inválido: escolha uma cópia baixada por este app"}});
+const setSexo=v=>{document.body.dataset.sexo=v;titulo();document.querySelectorAll(".sexo button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));dirty()};
 document.querySelectorAll(".sexo button").forEach(b=>b.addEventListener("click",()=>setSexo(b.dataset.s)));
 setSexo(st.get("guia1f.sexo","menino"));
 const secs=[...document.querySelectorAll("main>section")],links=[...document.querySelectorAll(".scroll a")],nav=document.querySelector(".nav");
@@ -477,6 +520,8 @@ inst.addEventListener("click",async()=>{if(dp){try{dp.prompt();await dp.userChoi
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 nasc.max=ymd(new Date());
 nasc.value=st.get("guia1f.nasc","");
+nome.value=st.get("guia1f.nome","");titulo();carregando=false;
+if(nome.value||nasc.value)stat.textContent="Dados salvos neste aparelho";
 document.querySelectorAll("#sched input").forEach(i=>i.checked=!!done[i.dataset.k]);
 render();
 }
