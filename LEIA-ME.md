@@ -1,6 +1,10 @@
 # Meu Primeiro Filho(a)
 
-App com vacinas, cuidados e dicas para o bebê do nascimento aos 2 anos. Funciona no GitHub Pages, pode ser instalado no celular e funciona sem internet.
+App para acompanhar os filhos do nascimento aos 2 anos: dados do bebê com foto, vacinas, agenda, diário, álbuns de fotos (1 a 12 meses e aniversários de 1 e 2 anos, até 20 fotos cada) e dicas de cuidados. Aceita vários filhos. Funciona no GitHub Pages, pode ser instalado no celular e funciona sem internet.
+
+## Já usava a versão anterior com a nuvem? Atualize as regras
+
+Esta versão guarda também as **fotos** na nuvem. Abra no Firebase **Firestore Database → Regras**, apague tudo, cole o conteúdo novo do arquivo `firestore.rules` e clique em **Publicar**. Sem isso, os dados sobem, mas as fotos aparecem com o erro `permission-denied`.
 
 ## Arquivos
 
@@ -50,7 +54,8 @@ A `apiKey` do Firebase não é uma senha: ela pode ficar pública no site. Quem 
 ## Como usar a nuvem
 
 - No topo do app, toque em **Nuvem e backup → Entrar com Google**.
-- O app salva sozinho. Depois de entrar, tudo (nome, sexo, data e doses marcadas) também vai para a nuvem automaticamente.
+- Dados, agenda, diário e fotos de todos os filhos vão para a nuvem automaticamente.
+- O app salva sozinho, inclusive as fotos (guardadas no próprio aparelho).
 - Em outro celular, entre com a mesma conta Google e os dados aparecem.
 - Se o aparelho e a nuvem tiverem dados diferentes, o app pergunta quais você quer manter.
 - Para os dois responsáveis acompanharem juntos, os dois precisam entrar com a **mesma conta Google**.
