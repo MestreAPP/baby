@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu Primeiro Filho(a)</title>
-<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Tem campo para o nome do bebê, botão de salvar, cópia de segurança e opção de salvar na nuvem com conta Google. Pode ser instalado como app no celular. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
+<meta name="claude:search" content="Guia em português para pais de primeira viagem, do nascimento aos 2 anos: menu por seções, calendário de vacinas do SUS com régua de idade e lista para marcar doses tomadas, dicas de amamentação, sono seguro, higiene, alimentação, marcos do desenvolvimento, segurança e sinais de alerta. Tem campo para o nome do bebê, salvamento automático, cópia de segurança e opção de salvar na nuvem com conta Google. Pode ser instalado como app no celular. Visual fofo de bebê, com ilustração, móbile e ícones, inspirado na caderneta de saúde da criança, em tons pastel de azul ou rosa.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#dfecfa">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -67,6 +67,27 @@ p{margin:0 0 10px}
 .bk{font-size:14px;font-weight:600}
 .bk summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-weight:700}
 .bk p{margin:4px 0 8px;font-weight:400}
+.nuvbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--bg);color:var(--mt);border:0;font-weight:800;position:relative}
+.nuvbtn svg{width:22px;height:15px}
+.nuvbtn .dot{width:9px;height:9px;border-radius:50%;background:#c3ccd6;display:inline-block}
+.nuvbtn.on .dot{background:#5cb88a}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(18,24,34,.45);display:grid;place-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.sheetbox{background:var(--bg);color:var(--ink);width:min(100%,480px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:26px;padding:20px 20px 24px;display:grid;gap:14px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:up .25s ease}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.shhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shhead h2{margin:0;font-size:26px}
+.shx{width:44px;height:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;background:var(--card)}
+.sheetbox .note{margin:0}
+.sheetbox .cloud,.sheetbox .bk{background:var(--card);border-radius:18px;padding:14px 16px;margin:0}
+.sheetbox .bk h3{font-size:17px;margin:0 0 4px}
+.sheetbox .ch b{color:var(--ink)}
+.sheetbox .bkb button,.sheetbox .bk .up{border-color:var(--line)}
+.sheetbox .inst{margin-top:4px;background:var(--m2);color:#22303f;box-shadow:none}
+.sheetbox .ios{background:var(--bg);max-width:none}
+body.trava{overflow:hidden}
+@media(max-width:600px){.sheet{place-items:end center;padding:0}.sheetbox{border-radius:26px 26px 0 0;max-height:92dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.sheetbox{animation:none}}
 .bkb{display:flex;flex-wrap:wrap;gap:8px}
 .bkb[hidden],.cloud[hidden]{display:none}
 .cloud{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:18px;padding:12px 14px;font-size:14px;font-weight:600}
@@ -195,20 +216,7 @@ footer{font-size:14px;color:var(--soft)}
     <label for="nasc">Data de nascimento do bebê</label>
     <input type="date" id="nasc">
     <div class="age" id="age" aria-live="polite"></div>
-    <div class="save"><button type="button" id="salvar">Salvar</button><span id="stat" aria-live="polite"></span></div>
-    <div class="cloud" id="cloud" hidden>
-     <div class="ch"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 30h26a10 10 0 0 0 0-20 14 14 0 0 0-26-3A11.5 11.5 0 0 0 12 30z" fill="currentColor"/></svg><b>Salvar na nuvem</b></div>
-     <p id="cMsg">Entre com sua conta Google para guardar os dados com segurança e abrir em outro celular.</p>
-     <div class="bkb" id="cOut"><button type="button" id="cEntrar">Entrar com Google</button></div>
-     <div class="bkb" id="cIn" hidden><button type="button" id="cEnviar">Enviar agora</button><button type="button" id="cTrazer">Trazer da nuvem</button><button type="button" id="cSair">Sair</button></div>
-     <div class="bkb" id="cEscolha" hidden><button type="button" id="cUsarNuvem">Usar dados da nuvem</button><button type="button" id="cUsarAqui">Manter os deste aparelho</button></div>
-    </div>
-    <details class="bk"><summary>Cópia de segurança</summary>
-     <p>Os dados ficam só neste aparelho. Baixe uma cópia para levar a outro celular ou não perder ao limpar o navegador.</p>
-     <div class="bkb"><button type="button" id="baixar">Baixar cópia</button><label class="up" for="restaurar">Restaurar cópia</label><input type="file" id="restaurar" accept=".json,application/json" hidden></div>
-    </details>
-    <button type="button" class="inst" id="inst"><img src="icons/icon-192.png" alt="">Instalar app</button>
-    <div class="ios" id="ios" hidden>No iPhone: toque em <b>Compartilhar</b> (quadrado com seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</div>
+    <div class="save"><button type="button" class="nuvbtn" id="nuvBtn" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 30h26a10 10 0 0 0 0-20 14 14 0 0 0-26-3A11.5 11.5 0 0 0 12 30z" fill="currentColor"/></svg>Nuvem e backup<i class="dot" aria-hidden="true"></i></button><span id="stat" aria-live="polite"></span></div>
    </div>
   </div>
   <div class="pic">
@@ -234,6 +242,29 @@ footer{font-size:14px;color:var(--soft)}
  <a href="#vacinas">Vacinas</a><a href="#primeiros-dias">Primeiros dias</a><a href="#amamentacao">Amamentação</a><a href="#sono">Sono seguro</a><a href="#higiene">Banho e higiene</a><a href="#choro">Choro e cólica</a><a href="#alimentacao">Alimentação</a><a href="#desenvolvimento">Desenvolvimento</a><a href="#seguranca">Segurança</a><a href="#alerta">Sinais de alerta</a><a href="#pais">Cuidar de vocês</a><a href="#tudo" class="tudo">Ver tudo</a>
 </div></nav>
 
+<div class="sheet" id="sheet" hidden>
+ <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="shhead"><h2 id="shT">Nuvem, cópia e app</h2><button type="button" class="shx" id="shX" aria-label="Fechar">&times;</button></div>
+  <p class="note">Seus dados já ficam salvos neste aparelho. Aqui você guarda na nuvem, faz uma cópia ou instala o app.</p>
+    <div class="cloud" id="cloud" hidden>
+     <div class="ch"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 30h26a10 10 0 0 0 0-20 14 14 0 0 0-26-3A11.5 11.5 0 0 0 12 30z" fill="currentColor"/></svg><b>Salvar na nuvem</b></div>
+     <p id="cMsg">Entre com sua conta Google para guardar os dados com segurança e abrir em outro celular.</p>
+     <div class="bkb" id="cOut"><button type="button" id="cEntrar">Entrar com Google</button></div>
+     <div class="bkb" id="cIn" hidden><button type="button" id="cEnviar">Enviar agora</button><button type="button" id="cTrazer">Trazer da nuvem</button><button type="button" id="cSair">Sair</button></div>
+     <div class="bkb" id="cEscolha" hidden><button type="button" id="cUsarNuvem">Usar dados da nuvem</button><button type="button" id="cUsarAqui">Manter os deste aparelho</button></div>
+    </div>
+    <section class="bk"><h3>Cópia de segurança</h3>
+     <p>Os dados ficam só neste aparelho. Baixe uma cópia para levar a outro celular ou não perder ao limpar o navegador.</p>
+     <div class="bkb"><button type="button" id="baixar">Baixar cópia</button><label class="up" for="restaurar">Restaurar cópia</label><input type="file" id="restaurar" accept=".json,application/json" hidden></div>
+    </section>
+  <section class="bk"><h3>App no celular</h3>
+   <p>Instale para abrir direto da tela inicial, mesmo sem internet.</p>
+    <button type="button" class="inst" id="inst"><img src="icons/icon-192.png" alt="">Instalar app</button>
+    <div class="ios" id="ios" hidden>No iPhone: toque em <b>Compartilhar</b> (quadrado com seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</div>
+   <p class="note" id="instNote">Se o botão não aparecer, o app já está instalado ou este navegador não permite instalar.</p>
+  </section>
+ </div>
+</div>
 <main>
 <section class="band" id="vacinas"><div class="wrap">
  <h2>Calendário de vacinas do SUS, 0 a 2 anos</h2>
@@ -468,14 +499,15 @@ function render(){
 }
 document.getElementById("sched").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;if(!e.target.checked)delete done[k];st.set("guia1f.done",done);render();avisaNuvem()});
 document.getElementById("limpar").addEventListener("click",()=>{done={};st.set("guia1f.done",done);document.querySelectorAll("#sched input").forEach(i=>i.checked=false);render()});
-const nome=document.getElementById("nome"),kick=document.getElementById("kick"),stat=document.getElementById("stat"),salvar=document.getElementById("salvar");
+const nome=document.getElementById("nome"),kick=document.getElementById("kick"),stat=document.getElementById("stat"),salvar=document.createElement("button");
 let carregando=true,sujo=false;
 function titulo(){const n=nome.value.trim(),f=document.body.dataset.sexo==="menina",base=f?"Minha primeira filha":"Meu primeiro filho";
  document.getElementById("titulo").textContent=n||base;kick.textContent=base;kick.hidden=!n;
  document.title=n?`${n} | Meu Primeiro Filho(a)`:"Meu Primeiro Filho(a)"}
-function dirty(){if(carregando)return;sujo=true;salvar.classList.add("dirty");stat.textContent="Alterações não salvas"}
+let tAuto=null;
+function dirty(){if(carregando)return;sujo=true;stat.textContent="Salvando…";clearTimeout(tAuto);tAuto=setTimeout(gravar,600)}
 function gravar(){st.set("guia1f.nome",nome.value.trim());st.set("guia1f.sexo",document.body.dataset.sexo);st.set("guia1f.nasc",nasc.value);sujo=false;salvar.classList.remove("dirty");
- stat.textContent="Salvo neste aparelho às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});avisaNuvem()}
+ stat.textContent="Salvo automaticamente às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});avisaNuvem()}
 function dados(){return{app:"meu-primeiro-filho",v:1,nome:nome.value.trim(),sexo:document.body.dataset.sexo,nasc:nasc.value,doses:{...done}}}
 function aplicar(d){if(!d||d.app!=="meu-primeiro-filho")throw new Error("formato");
  nome.value=typeof d.nome==="string"?d.nome.slice(0,40):"";nasc.value=/^\d{4}-\d{2}-\d{2}$/.test(d.nasc||"")?d.nasc:"";
@@ -489,7 +521,7 @@ salvar.addEventListener("click",gravar);
 nome.addEventListener("input",()=>{titulo();render();dirty()});
 nome.addEventListener("keydown",e=>{if(e.key==="Enter")gravar()});
 nasc.addEventListener("change",()=>{render();dirty()});
-window.addEventListener("beforeunload",e=>{if(sujo){e.preventDefault();e.returnValue=""}});
+const flush=()=>{if(sujo){clearTimeout(tAuto);gravar()}};window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 document.getElementById("baixar").addEventListener("click",()=>{
  const d={...dados(),salvoEm:new Date().toLocaleString("pt-BR")};
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));
@@ -512,7 +544,7 @@ const go=id=>{show(id,true);if(location.hash!=="#"+id)location.hash=id};
 links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.hash.slice(1))}));
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||document.body.classList.contains("all"))return;const i=secs.findIndex(x=>!x.classList.contains("off"));if(e.key==="ArrowRight"&&secs[i+1])go(secs[i+1].id);if(e.key==="ArrowLeft"&&secs[i-1])go(secs[i-1].id)});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||document.body.classList.contains("all")||!document.getElementById("sheet").hidden)return;const i=secs.findIndex(x=>!x.classList.contains("off"));if(e.key==="ArrowRight"&&secs[i+1])go(secs[i+1].id);if(e.key==="ArrowLeft"&&secs[i-1])go(secs[i-1].id)});
 show(location.hash.slice(1)||"vacinas",false);
 const I={
 vacinas:'<g transform="rotate(-45 24 24)"><rect x="18" y="12" width="12" height="22" rx="3" fill="#fff" stroke="C" stroke-width="2.5"/><path d="M18 20h6M18 26h6" stroke="C" stroke-width="2"/><path d="M24 34v8M19 8h10M24 8v4" stroke="C" stroke-width="2.5" stroke-linecap="round"/></g>',
@@ -537,10 +569,17 @@ window.addEventListener("appinstalled",()=>{inst.classList.remove("on");dp=null}
 if(isIOS&&!standalone&&location.protocol==="https:")inst.classList.add("on");
 inst.addEventListener("click",async()=>{if(dp){try{dp.prompt();await dp.userChoice}catch(e){}dp=null;inst.classList.remove("on")}else{ios.hidden=!ios.hidden}});
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+const sheet=document.getElementById("sheet"),nuvBtn=document.getElementById("nuvBtn"),shX=document.getElementById("shX");
+const abrir=()=>{sheet.hidden=false;document.body.classList.add("trava");shX.focus()};
+const fechar=()=>{sheet.hidden=true;document.body.classList.remove("trava");nuvBtn.focus()};
+nuvBtn.addEventListener("click",abrir);shX.addEventListener("click",fechar);
+sheet.addEventListener("click",e=>{if(e.target===sheet)fechar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)fechar()});
+const instNote=document.getElementById("instNote");new MutationObserver(()=>{instNote.hidden=document.getElementById("inst").classList.contains("on")}).observe(document.getElementById("inst"),{attributes:true});
 nasc.max=ymd(new Date());
 nasc.value=st.get("guia1f.nasc","");
 nome.value=st.get("guia1f.nome","");titulo();carregando=false;
-if(nome.value||nasc.value)stat.textContent="Dados salvos neste aparelho";
+if(nome.value||nasc.value)stat.textContent="Salvo automaticamente neste aparelho";
 document.querySelectorAll("#sched input").forEach(i=>i.checked=!!done[i.dataset.k]);
 render();
 }
@@ -559,23 +598,23 @@ if(cfg&&cfg.apiKey&&window.bebe&&location.protocol==="https:"){
   const ref=()=>F.doc(db,"usuarios",user.uid);
   const msg=t=>{$("cMsg").textContent=t};
   const hora=()=>new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-  async function enviar(){if(!user)return;try{await F.setDoc(ref(),{...window.bebe.dados(),atualizado:F.serverTimestamp()});msg(`Conectado como ${user.email}. Salvo na nuvem às ${hora()}.`)}catch(e){msg("Não foi possível salvar na nuvem agora. Os dados continuam salvos neste aparelho.")}}
+  async function enviar(){if(!user)return;try{await F.setDoc(ref(),{...window.bebe.dados(),atualizado:F.serverTimestamp()});msg(`Conectado como ${user.email}. Salvo na nuvem às ${hora()}.`)}catch(e){msg(`Não foi possível salvar na nuvem agora (erro: ${e.code||e.message}). Os dados continuam salvos neste aparelho.`)}}
   async function trazer(){const sn=await F.getDoc(ref());if(!sn.exists()){msg("Ainda não há dados na nuvem para esta conta.");return null}return sn.data()}
   window.bebe.onChange=()=>{if(!user||!pronto)return;clearTimeout(timer);msg("Salvando na nuvem…");timer=setTimeout(enviar,1200)};
-  A.onAuthStateChanged(auth,async u=>{user=u;pronto=false;$("cOut").hidden=!!u;$("cIn").hidden=!u;$("cEscolha").hidden=true;
+  A.onAuthStateChanged(auth,async u=>{user=u;pronto=false;$("nuvBtn").classList.toggle("on",!!u);$("cOut").hidden=!!u;$("cIn").hidden=!u;$("cEscolha").hidden=true;
    if(!u){msg("Entre com sua conta Google para guardar os dados com segurança e abrir em outro celular.");return}
    msg(`Conectado como ${u.email}. Verificando a nuvem…`);
    try{const d=await trazer(),aqui=window.bebe.dados(),temAqui=!!(aqui.nome||aqui.nasc||Object.keys(aqui.doses).length);
-    if(!d){pronto=true;if(temAqui)await enviar();else msg(`Conectado como ${u.email}. Preencha e toque em Salvar para guardar na nuvem.`);return}
+    if(!d){pronto=true;if(temAqui)await enviar();else msg(`Conectado como ${u.email}. O que você preencher será guardado na nuvem automaticamente.`);return}
     const igual=JSON.stringify({...d,atualizado:0})===JSON.stringify({...aqui,atualizado:0});
     if(!temAqui||igual){window.bebe.aplicar(d);pronto=true;msg(`Conectado como ${u.email}. Dados da nuvem carregados.`);return}
     $("cIn").hidden=true;$("cEscolha").hidden=false;
     msg(`A nuvem tem dados${d.nome?` de ${d.nome}`:""} diferentes dos deste aparelho. Quais você quer manter?`);
-   }catch(e){pronto=true;msg("Conectado, mas não foi possível ler a nuvem agora.")}});
+   }catch(e){pronto=true;msg(`Conectado, mas não foi possível ler a nuvem (erro: ${e.code||e.message}).`)}});
   $("cEntrar").onclick=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")await A.signInWithRedirect(auth,p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")msg("Não foi possível entrar: "+(e.code||"erro desconhecido"))}};
   $("cSair").onclick=()=>A.signOut(auth);
   $("cEnviar").onclick=()=>{pronto=true;enviar()};
-  $("cTrazer").onclick=async()=>{try{const d=await trazer();if(d){window.bebe.aplicar(d);msg(`Dados da nuvem carregados às ${hora()}.`)}}catch(e){msg("Não foi possível ler a nuvem agora.")}};
+  $("cTrazer").onclick=async()=>{try{const d=await trazer();if(d){window.bebe.aplicar(d);msg(`Dados da nuvem carregados às ${hora()}.`)}}catch(e){msg(`Não foi possível ler a nuvem (erro: ${e.code||e.message}).`)}};
   $("cUsarNuvem").onclick=async()=>{const d=await trazer();if(d)window.bebe.aplicar(d);pronto=true;$("cEscolha").hidden=true;$("cIn").hidden=false;msg(`Conectado como ${user.email}. Dados da nuvem carregados.`)};
   $("cUsarAqui").onclick=async()=>{pronto=true;$("cEscolha").hidden=true;$("cIn").hidden=false;await enviar()};
  }catch(e){document.getElementById("cMsg").textContent="A nuvem não está disponível agora. Os dados continuam salvos neste aparelho.";document.getElementById("cOut").hidden=true}

@@ -49,8 +49,8 @@ A `apiKey` do Firebase não é uma senha: ela pode ficar pública no site. Quem 
 
 ## Como usar a nuvem
 
-- No topo do app aparece **Salvar na nuvem → Entrar com Google**.
-- Depois de entrar, tudo o que você salva (nome, sexo, data e doses marcadas) também vai para a nuvem sozinho.
+- No topo do app, toque em **Nuvem e backup → Entrar com Google**.
+- O app salva sozinho. Depois de entrar, tudo (nome, sexo, data e doses marcadas) também vai para a nuvem automaticamente.
 - Em outro celular, entre com a mesma conta Google e os dados aparecem.
 - Se o aparelho e a nuvem tiverem dados diferentes, o app pergunta quais você quer manter.
 - Para os dois responsáveis acompanharem juntos, os dois precisam entrar com a **mesma conta Google**.
