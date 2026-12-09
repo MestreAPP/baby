@@ -53,6 +53,9 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14.5px}
 .bar1{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:8px;font:800 18px "Baloo 2",Nunito,sans-serif;color:var(--heroink);text-decoration:none}
 .brand img{width:34px;height:34px;border-radius:10px}
+.bar1r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.loginbtn{background:var(--blue);border-color:var(--blue);color:#1c2633;font-weight:800}
+.loginbtn:hover{background:var(--bg);color:var(--mt)}
 .nuvbtn{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--mt);border:0;font-weight:800}
 .nuvbtn svg{width:22px;height:15px}
 .nuvbtn .dot{width:9px;height:9px;border-radius:50%;background:#c3ccd6;display:inline-block}
@@ -253,7 +256,8 @@ footer{font-size:14px;color:var(--soft)}
  <div class="wrap">
   <div class="bar1">
    <a class="brand" href="#inicio"><img src="icons/icon-192.png" alt="">Meu Primeiro Filho(a)</a>
-   <button type="button" class="nuvbtn" id="nuvBtn" aria-haspopup="dialog"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 30h26a10 10 0 0 0 0-20 14 14 0 0 0-26-3A11.5 11.5 0 0 0 12 30z" fill="currentColor"/></svg>Nuvem e backup<i class="dot" aria-hidden="true"></i></button>
+   <div class="bar1r"><button type="button" class="loginbtn" id="loginBtn" hidden>Faça seu login</button>
+   <button type="button" class="nuvbtn" id="nuvBtn" aria-haspopup="dialog"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 30h26a10 10 0 0 0 0-20 14 14 0 0 0-26-3A11.5 11.5 0 0 0 12 30z" fill="currentColor"/></svg>Nuvem e backup<i class="dot" aria-hidden="true"></i></button></div>
   </div>
   <div class="kids" id="kids" aria-label="Filhos"></div>
   <div class="perfil">
@@ -925,7 +929,7 @@ if(cfg&&cfg.apiKey&&window.bebe&&location.protocol==="https:"){
    catch(e){msg(e.code==="permission-denied"?"A nuvem recusou o acesso (permission-denied). Atualize as regras do Firebase como explica o LEIA-ME.":`Não foi possível salvar na nuvem agora (erro: ${e.code||e.message}). Tudo continua salvo neste aparelho.`)}
    rodando=false;if(denovo){denovo=false;sync()}}
   Bb.onChange=()=>{if(!user||!pronto)return;clearTimeout(timer);timer=setTimeout(sync,1500)};
-  A.onAuthStateChanged(auth,async u=>{user=u;pronto=false;$("nuvBtn").classList.toggle("on",!!u);$("cOut").hidden=!!u;$("cIn").hidden=!u;$("cEscolha").hidden=true;
+  A.onAuthStateChanged(auth,async u=>{user=u;pronto=false;$("loginBtn").hidden=!!u;$("nuvBtn").classList.toggle("on",!!u);$("cOut").hidden=!!u;$("cIn").hidden=!u;$("cEscolha").hidden=true;
    if(!u){msg("Entre com sua conta Google para guardar dados e fotos com segurança e abrir em outro celular.");return}
    msg(`Conectado como ${u.email}. Verificando a nuvem…`);
    try{const d=await ler();
@@ -936,7 +940,8 @@ if(cfg&&cfg.apiKey&&window.bebe&&location.protocol==="https:"){
     msg(`A nuvem (atualizada em ${dn}) tem dados diferentes deste aparelho (atualizado em ${da}). Quais você quer manter?`);
     document.getElementById("sheet").hidden=false}
    catch(e){pronto=true;msg(`Conectado, mas não foi possível ler a nuvem (erro: ${e.code||e.message}).`)}});
-  $("cEntrar").onclick=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")await A.signInWithRedirect(auth,p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")msg("Não foi possível entrar: "+(e.code||"erro desconhecido"))}};
+  const entrar=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")await A.signInWithRedirect(auth,p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")msg("Não foi possível entrar: "+(e.code||"erro desconhecido"))}};
+  $("cEntrar").onclick=entrar;$("loginBtn").onclick=entrar;
   $("cSair").onclick=()=>A.signOut(auth);
   $("cEnviar").onclick=()=>{pronto=true;sync()};
   $("cTrazer").onclick=async()=>{try{const d=await ler();if(d){Bb.aplicar(d);sync()}else msg("Ainda não há dados na nuvem para esta conta.")}catch(e){msg(`Não foi possível ler a nuvem (erro: ${e.code||e.message}).`)}};
